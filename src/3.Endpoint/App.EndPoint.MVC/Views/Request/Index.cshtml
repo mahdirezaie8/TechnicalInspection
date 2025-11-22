@@ -1,0 +1,259 @@
+﻿@model RequestViewModel
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت نوبت معاینه فنی</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            background: #0f172a; /* پس زمینه تیره */
+            padding: 40px 0;
+        }
+
+        .main-box {
+            width: 850px;
+            background: #1e293b;
+            margin: auto;
+            padding: 35px;
+            border-radius: 20px;
+            color: #e2e8f0;
+            box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fff;
+            font-size: 26px;
+        }
+
+        /* فرم دو ستونه */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #334155;
+            border: 1px solid #475569;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 90px;
+        }
+
+        /* پلاک */
+        .plate-preview {
+            grid-column: span 2;
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .iran-plate {
+            border: 3px solid #000;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            background: #ffffff;
+            color: #000;
+            font-size: 20px;
+        }
+
+        .plate-box {
+            border: 1px solid #333;
+            padding: 5px 10px;
+            background: #f4f4f4;
+            border-radius: 6px;
+        }
+
+        .plate-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            grid-column: span 2;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                background: #2563eb;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-box">
+        <h2>فرم ثبت نوبت معاینه فنی</h2>
+
+        <!-- نمایش پلاک -->
+        <div class="plate-preview">
+            <div class="iran-plate">
+                <div style="display:flex; gap:8px;">
+                    <div class="plate-box" id="p1">00</div>
+                    <div class="plate-box" id="p2">الف</div>
+                    <div class="plate-box" id="p3">000</div>
+                </div>
+                <div class="plate-box" id="p4">00</div>
+            </div>
+        </div>
+
+        <form asp-action="Index">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>نام و نام خانوادگی</label>
+                    <input asp-for="FullName">
+                </div>
+
+                <div class="form-group">
+                    <label>کد ملی</label>
+                    <input asp-for="NationalCode" maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label>شماره تماس</label>
+                    <input asp-for="PhoneNumber">
+                </div>
+
+                <div class="form-group">
+                    <label>سال تولید</label>
+                    <input asp-for="ProductionYear">
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>آدرس</label>
+                    <textarea asp-for="Address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>مدل خودرو</label>
+                    <select asp-for="CarModelId">
+                        <option value="">انتخاب کنید</option>
+                        @foreach (var m in ViewBag.Models)
+                        {
+                            <option value="@m.Id">@m.Model</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>تاریخ مراجعه</label>
+                    <input type="date" name="CreateAt">
+                </div>
+
+                <!-- ورودی‌های پلاک -->
+                <div class="plate-inputs">
+                    <input maxlength="2" id="in1" placeholder="کد اول">
+                    <select id="in2">
+                        <option>الف</option>
+                        <option>ب</option>
+                        <option>ج</option>
+                        <option>د</option>
+                        <option>س</option>
+                        <option>ص</option>
+                        <option>ط</option>
+                        <option>ق</option>
+                        <option>ل</option>
+                        <option>م</option>
+                        <option>ن</option>
+                        <option>و</option>
+                        <option>ه</option>
+                        <option>ی</option>
+                    </select>
+                    <input maxlength="3" id="in3" placeholder="سه رقم">
+                    <input maxlength="2" id="in4" placeholder="کد منطقه">
+                </div>
+
+                <!-- مقدار نهایی پلاک -->
+                <input type="hidden" asp-for="PlateNumber" id="PlateNumber">
+
+            </div>
+
+            <button>ثبت نوبت</button>
+
+        </form>
+    </div>
+
+    <script>
+        const inputs = {
+            n1: document.getElementById("in1"),
+            n2: document.getElementById("in2"),
+            n3: document.getElementById("in3"),
+            n4: document.getElementById("in4"),
+            hidden: document.getElementById("PlateNumber")
+        };
+
+        const views = {
+            p1: document.getElementById("p1"),
+            p2: document.getElementById("p2"),
+            p3: document.getElementById("p3"),
+            p4: document.getElementById("p4")
+        };
+
+        function updatePlate() {
+            views.p1.textContent = inputs.n1.value || "00";
+            views.p2.textContent = inputs.n2.value;
+            views.p3.textContent = inputs.n3.value || "000";
+            views.p4.textContent = inputs.n4.value || "00";
+
+            inputs.hidden.value =
+                `${inputs.n1.value}${inputs.n2.value}${inputs.n3.value}-${inputs.n4.value}`;
+        }
+
+        inputs.n1.oninput = updatePlate;
+        inputs.n2.onchange = updatePlate;
+        inputs.n3.oninput = updatePlate;
+        inputs.n4.oninput = updatePlate;
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+

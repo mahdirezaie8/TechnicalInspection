@@ -1,0 +1,154 @@
+﻿@using App.Domain.Core.Dtos
+@using App.Domain.Core.Enums
+@using ClassLibrary1
+@model List<ShowRequestDto>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "";
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پیگیری معاینه فنی</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #1f1f2b;
+            font-family: "Vazirmatn";
+            color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 50px;
+        }
+
+        .box {
+            width: 450px;
+            background: #2b2b3c;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #7c5dfa;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background: #1e1e29;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #7c5dfa;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+            button:hover {
+                opacity: 0.85;
+            }
+
+        .result-box {
+            background: #222331;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .status-pending {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .status-accepted {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>پیگیری درخواست معاینه فنی</h2>
+
+        <!-- فرم جستجو -->
+        <form method="post" asp-action="Track">
+
+            <label>کد ملی</label>
+            <input name="nationalCode" placeholder="مثال: 1234567890" />
+
+            <label style="margin-top:15px;">شماره پلاک</label>
+            <input name="plateNumber" placeholder="مثال: 12الف345-67" />
+
+            <button type="submit">پیگیری درخواست</button>
+
+            <div style="color:#ef4444; margin-top:10px; text-align:center;">
+                @ViewBag.Error
+            </div>
+        </form>
+
+        <!-- نمایش نتیجه -->
+        @if (Model != null)
+        {
+            @foreach (var item in Model)
+            {
+                string statusClass = item.Status switch
+                {
+                    StatusEnum.Pending => "status-pending",
+                    StatusEnum.Approved => "status-accepted",
+                    StatusEnum.Rejected => "status-rejected",
+                    _ => ""
+                };
+
+                <div class="result-box">
+                    <p><strong>نام کاربر:</strong> @item.Username</p>
+                    <p><strong>کد ملی:</strong> @item.NationalCode</p>
+                    <p><strong>پلاک:</strong> @item.PlateNumber</p>
+                    <p><strong>مدل خودرو:</strong> @item.Model</p>
+                    <p><strong>نوع شرکت:</strong> @item.CompanyType</p>
+                    <p><strong>تاریخ ثبت:</strong> @item.CreateAt.ToPersianDate()</p>
+
+                    <p><strong>وضعیت:</strong> <span class="@statusClass">@item.Status</span></p>
+                </div>
+            } 
+        }
+    </div>
+
+</body>
+</html>
